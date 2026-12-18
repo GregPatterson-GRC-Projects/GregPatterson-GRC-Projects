@@ -1,0 +1,19 @@
+
+Evidence_ID,Risk_ID,Control_Area,Evidence_Requested,Evidence_Description,Responsible_Owner,Collection_Frequency,Evidence_Status,Reviewer_Notes
+EV-001,R-001,Identity and Access Management,MFA Configuration Report,Demonstrates MFA enforcement for privileged accounts,IT Security Manager,Quarterly,Not Requested,Verify MFA coverage and exceptions
+EV-002,R-001,Privileged Access,Privileged Account Inventory,Identifies administrative accounts and assigned users,IT Security Manager,Quarterly,Not Requested,Review account necessity and approval
+EV-003,R-002,Cloud Security,S3 Bucket Configuration Report,Documents AWS S3 public access settings and permissions,Cloud Security Engineer,Monthly,Not Requested,Verify public access protections
+EV-004,R-002,Data Protection,S3 Encryption Configuration,Documents encryption settings for applicable storage resources,Cloud Security Engineer,Quarterly,Not Requested,Validate encryption configuration
+EV-005,R-003,Security Awareness,Phishing Simulation Results,Measures employee susceptibility to phishing simulations,Security Awareness Lead,Quarterly,Not Requested,Review failure rates and follow-up training
+EV-006,R-004,Security Monitoring,CloudTrail Logging Configuration,Documents AWS account activity logging configuration,Security Operations Manager,Monthly,Not Requested,Verify coverage and retention
+EV-007,R-004,Security Monitoring,Security Alert Samples,Demonstrates alert generation and investigation procedures,Security Operations Manager,Monthly,Not Requested,Confirm alerts are reviewed and escalated
+EV-008,R-005,Vulnerability Management,Vulnerability Scan Reports,Identifies vulnerabilities across in-scope systems,IT Infrastructure Manager,Monthly,Not Requested,Review severity and remediation status
+EV-009,R-005,Patch Management,Patch Management Reports,Documents system patch deployment and exceptions,IT Infrastructure Manager,Monthly,Not Requested,Verify critical patch remediation
+EV-010,R-006,Backup and Recovery,Backup Job Reports,Demonstrates backup execution and failure monitoring,Business Continuity Manager,Daily,Not Requested,Review failed or incomplete backups
+EV-011,R-006,Backup and Recovery,Backup Restoration Test Results,Documents successful restoration testing,Business Continuity Manager,Quarterly,Not Requested,Compare recovery results to approved RTO and RPO
+EV-012,R-007,Third-Party Risk,Vendor Security Assessment,Documents vendor security due diligence and risk evaluation,Third-Party Risk Manager,Annually,Not Requested,Confirm assessment is current
+EV-013,R-008,Data Protection,Data Classification Policy,Defines classification and handling requirements for sensitive information,Data Protection Officer,Annually,Not Requested,Verify policy approval and review date
+EV-014,R-008,Data Protection,Data Access Review,Documents authorized access to sensitive customer information,Data Protection Officer,Quarterly,Not Requested,Investigate inappropriate access
+EV-015,R-009,Incident Response,Incident Response Plan,Documents approved incident response procedures,Incident Response Manager,Annually,Not Requested,Verify roles and escalation contacts
+EV-016,R-009,Incident Response,Tabletop Exercise Results,Documents incident response exercise outcomes and lessons learned,Incident Response Manager,Annually,Not Requested,Track corrective actions
+EV-017,R-010,Security Awareness,Employee Training Completion Report,Documents employee cybersecurity training completion,HR and Security Awareness Lead,Quarterly,Not Requested,Identify overdue training
