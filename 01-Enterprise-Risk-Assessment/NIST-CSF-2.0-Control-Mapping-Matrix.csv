@@ -1,0 +1,19 @@
+
+Mapping_ID,Risk_ID,CSF_Function,CSF_Category,Category_Name,Recommended_Control,Evidence_ID,Control_Owner,Assessment_Status
+CM-001,R-001,Protect,PR.AA,Identity Management Authentication and Access Control,Enforce MFA and least privilege,EV-001;EV-002,IT Security Manager,Not Assessed
+CM-002,R-002,Protect,PR.DS,Data Security,Protect sensitive S3 data through encryption and access restrictions,EV-003;EV-004,Cloud Security Engineer,Not Assessed
+CM-003,R-002,Protect,PR.PS,Platform Security,Maintain secure AWS storage configurations,EV-003,Cloud Security Engineer,Not Assessed
+CM-004,R-003,Protect,PR.AT,Awareness and Training,Conduct phishing simulations and employee training,EV-005;EV-017,Security Awareness Lead,Not Assessed
+CM-005,R-003,Protect,PR.AA,Identity Management Authentication and Access Control,Enforce appropriate MFA for user accounts,Additional Evidence Required,IT Security Manager,Not Assessed
+CM-006,R-004,Detect,DE.CM,Continuous Monitoring,Implement centralized security logging and monitoring,EV-006;EV-007,Security Operations Manager,Not Assessed
+CM-007,R-004,Detect,DE.AE,Adverse Event Analysis,Analyze suspicious activity and security alerts,EV-007,Security Operations Manager,Not Assessed
+CM-008,R-005,Identify,ID.RA,Risk Assessment,Identify and prioritize system vulnerabilities,EV-008,IT Infrastructure Manager,Not Assessed
+CM-009,R-005,Protect,PR.PS,Platform Security,Implement vulnerability remediation and patch management,EV-009,IT Infrastructure Manager,Not Assessed
+CM-010,R-006,Protect,PR.DS,Data Security,Maintain protected and tested backups,EV-010;EV-011,Business Continuity Manager,Not Assessed
+CM-011,R-006,Recover,RC.RP,Incident Recovery Plan Execution,Validate recovery capabilities through restoration testing,EV-011,Business Continuity Manager,Not Assessed
+CM-012,R-007,Govern,GV.SC,Cybersecurity Supply Chain Risk Management,Perform vendor security assessments and ongoing oversight,EV-012,Third-Party Risk Manager,Not Assessed
+CM-013,R-008,Protect,PR.DS,Data Security,Implement data classification and protection requirements,EV-013,Data Protection Officer,Not Assessed
+CM-014,R-008,Protect,PR.AA,Identity Management Authentication and Access Control,Review access to sensitive customer information,EV-014,Data Protection Officer,Not Assessed
+CM-015,R-009,Respond,RS.MA,Incident Management,Maintain documented incident response procedures,EV-015,Incident Response Manager,Not Assessed
+CM-016,R-009,Identify,ID.IM,Improvement,Conduct tabletop exercises and document lessons learned,EV-016,Incident Response Manager,Not Assessed
+CM-017,R-010,Protect,PR.AT,Awareness and Training,Provide recurring cybersecurity awareness training,EV-017,HR and Security Awareness Lead,Not Assessed
