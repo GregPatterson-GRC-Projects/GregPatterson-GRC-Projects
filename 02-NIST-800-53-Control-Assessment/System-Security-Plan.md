@@ -18,6 +18,7 @@
 | Version | Description | Author |
 |---|---|---|
 | 0.1 | Initial system identification and description | GRC Analyst |
+| 0.2 | Completed preliminary FIPS 199 categorization and revised proposed impact level to High | GRC Analyst |
 
 ## 1. System Identification
 
@@ -32,7 +33,7 @@
 | System Type | Cloud-Based Information System |
 | Hosting Environment | AWS and Microsoft 365 |
 | System Lifecycle Phase | Operations and Maintenance |
-| Proposed Security Impact Level | Moderate |
+| Proposed Security Impact Level | High |
 | Authorization Status | Not Authorized — Educational Simulation |
 
 ## 2. System Ownership and Responsibilities
@@ -105,7 +106,168 @@ The listed components represent an assumed architecture. No live cloud configura
 
 ## 4. Security Categorization
 
-Pending completion of the FIPS 199 security categorization exercise.
+### 4.1 Categorization Methodology
+
+The Apex Financial Information System (AFIS) has undergone a preliminary security categorization exercise using the principles established in Federal Information Processing Standards Publication 199 (FIPS 199).
+
+The categorization evaluates the potential adverse effects resulting from a loss of confidentiality, integrity, or availability of information processed, stored, or transmitted by the system.
+
+The assessment considers potential impacts to organizational operations, organizational assets, individuals, financial stability, regulatory obligations, and business continuity.
+
+NIST SP 800-60 Volumes I and II are identified as supporting references for information type identification and impact-level determination.
+
+The categorization is preliminary and based on simulated business and technology assumptions.
+
+### 4.2 Information Types
+
+| Information Type | Confidentiality | Integrity | Availability |
+|---|---|---|---|
+| Customer Personally Identifiable Information | High | High | Moderate |
+| Customer Financial and Transaction Records | High | High | High |
+| Employee Information | Moderate | Moderate | Moderate |
+| Authentication and Access Information | High | High | High |
+| Security Logs and Audit Records | Moderate | High | Moderate |
+| Internal Business Documents | Moderate | Moderate | Moderate |
+
+These information-type impact ratings are proposed working assumptions. Formal information type mapping and supporting business impact validation have not been completed.
+
+### 4.3 Confidentiality Impact Assessment
+
+**Proposed Impact Level: High**
+
+AFIS is assumed to process and store sensitive customer personally identifiable information and financial records.
+
+Unauthorized disclosure of this information could result in severe adverse effects on Apex Financial Services and its customers.
+
+Potential consequences include:
+
+- Significant direct financial losses.
+- Customer identity theft and financial fraud.
+- Regulatory penalties and legal liability.
+- Applicable breach notification obligations.
+- Severe reputational damage.
+- Loss of customer confidence and business relationships.
+
+The High impact rating assumes that the scale and sensitivity of the affected information could result in severe organizational or individual harm.
+
+The proposed rating requires validation through data classification, information inventories, legal and regulatory analysis, and financial impact assessments.
+
+### 4.4 Integrity Impact Assessment
+
+**Proposed Impact Level: High**
+
+AFIS supports financial record processing, customer account management, transaction processing, and business reporting.
+
+Unauthorized modification or destruction of financial information could result in severe adverse effects on organizational operations, assets, and individuals.
+
+Potential consequences include:
+
+- Inaccurate customer account balances.
+- Corrupted financial transaction histories.
+- Unauthorized modification of financial records.
+- Unreliable financial statements and business reports.
+- Improper financial decisions.
+- Significant financial losses.
+- Regulatory sanctions and legal disputes.
+
+The accuracy and reliability of financial information are essential to the organization's assumed business operations.
+
+The High impact rating is based on the assumption that significant compromise of financial data integrity could result in severe financial and operational consequences.
+
+### 4.5 Availability Impact Assessment
+
+**Proposed Impact Level: High**
+
+AFIS is assumed to support critical customer services and core financial business operations.
+
+A prolonged disruption of system availability could significantly impair the organization's ability to deliver essential services.
+
+Potential consequences include:
+
+- Interruption of customer account access.
+- Disruption of financial transaction processing.
+- Failure to meet contractual service commitments.
+- Missed regulatory reporting deadlines.
+- Significant revenue losses.
+- Reduced operational productivity.
+- Customer attrition and reputational damage.
+
+A simulated 48-hour outage was considered during the preliminary categorization exercise.
+
+The High impact rating assumes that an extended outage would exceed the organization's tolerable disruption threshold and result in severe operational or financial consequences.
+
+This assumption must be validated through a Business Impact Analysis, approved recovery objectives, maximum tolerable downtime, financial impact estimates, and evaluation of alternative operating capabilities.
+
+### 4.6 Overall System Security Categorization
+
+| Security Objective | Proposed Impact Level |
+|---|---|
+| Confidentiality | High |
+| Integrity | High |
+| Availability | High |
+| Overall System Impact | High |
+
+The proposed security categorization is expressed as:
+
+**SC(AFIS) = {(Confidentiality, High), (Integrity, High), (Availability, High)}**
+
+Consistent with the FIPS 199 high-water mark principle, the overall system impact level is determined by the highest applicable impact rating.
+
+Based on the preliminary assessment, AFIS is proposed as a High-impact information system.
+
+### 4.7 Security Control Baseline Selection
+
+The proposed High system impact level establishes the basis for considering the NIST SP 800-53B High security control baseline.
+
+Applicable controls and control enhancements would be selected and tailored based on:
+
+- System security categorization.
+- Information types and business requirements.
+- System architecture and authorization boundary.
+- Applicable legal and regulatory requirements.
+- Organizational risk management requirements.
+- Cloud service provider responsibilities.
+- Common and inherited security controls.
+- Documented tailoring decisions.
+
+For this educational project, the assessment will evaluate a targeted sample of 20 NIST SP 800-53 Revision 5 base controls and selected relevant control enhancements.
+
+The project does not represent a complete High-baseline assessment.
+
+### 4.8 Categorization Validation Requirements
+
+The following evidence would be required to support formal categorization approval.
+
+| Evidence ID | Evidence Required | Responsible Role | Status |
+|---|---|---|---|
+| CAT-001 | Business Impact Analysis | Business Continuity Manager | Not Collected |
+| CAT-002 | Information Type and Data Inventory | Data Protection Officer | Not Collected |
+| CAT-003 | Data Classification Policy | Data Protection Officer | Not Collected |
+| CAT-004 | Legal and Regulatory Requirements Analysis | GRC Analyst | Not Collected |
+| CAT-005 | Financial Impact Analysis | Finance Manager | Not Collected |
+| CAT-006 | Approved RTO and RPO Requirements | System Owner | Not Collected |
+| CAT-007 | Maximum Tolerable Downtime Analysis | Business Continuity Manager | Not Collected |
+| CAT-008 | Security Categorization Approval Record | Authorizing Official | Pending |
+
+### 4.9 Categorization Review and Approval
+
+| Role | Responsibility | Status |
+|---|---|---|
+| GRC Analyst | Prepare preliminary categorization | Draft Complete |
+| System Owner | Validate business and system impacts | Pending |
+| ISSO | Review categorization documentation | Pending |
+| ISSM | Review security and risk implications | Pending |
+| Authorizing Official or Designated Representative | Approve proposed categorization | Pending |
+
+The security categorization must be reviewed following significant changes to system architecture, information types, business functions, regulatory requirements, or organizational risk exposure.
+
+### 4.10 Categorization Limitations
+
+This security categorization was developed for an educational cybersecurity GRC portfolio project.
+
+The High impact ratings are based on simulated business assumptions and hypothetical adverse consequences. No actual business impact analysis, production system assessment, regulatory determination, or formal authorization review has been conducted.
+
+The proposed categorization does not represent an approved federal security categorization, FedRAMP High designation, or Authority to Operate.
 
 ## 5. System Authorization Boundary
 
@@ -152,6 +314,8 @@ Pending development.
 - NIST SP 800-53B — Control Baselines for Information Systems and Organizations.
 - FIPS 199 — Standards for Security Categorization of Federal Information and Information Systems.
 - FIPS 200 — Minimum Security Requirements for Federal Information and Information Systems.
+- NIST SP 800-60 Volume I — Guide for Mapping Types of Information and Information Systems to Security Categories.
+- NIST SP 800-60 Volume II — Appendices to Guide for Mapping Types of Information and Information Systems to Security Categories.
 
 ## Disclaimer
 
