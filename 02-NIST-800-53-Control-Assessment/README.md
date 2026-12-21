@@ -22,7 +22,7 @@ The project incorporates concepts from the NIST Risk Management Framework (RMF) 
 | System Acronym | AFIS |
 | Technology Environment | AWS and Microsoft 365 |
 | Information Types | Customer PII and Financial Records |
-| Proposed System Impact Level | Moderate |
+| Proposed System Impact Level | High |
 | Assessment Type | Simulated Security Control Assessment |
 | Assessment Role | Security Control Assessor |
 
@@ -65,7 +65,7 @@ The assessment focuses on selected security controls associated with the followi
 - Incident Response (IR)
 - Contingency Planning (CP)
 
-A targeted sample of 20 security controls will be evaluated. This assessment does not represent a complete NIST Moderate baseline assessment.
+A targeted sample of 20 NIST SP 800-53 Revision 5 base controls and selected relevant control enhancements will be evaluated. This assessment does not represent a complete NIST High baseline assessment.
 
 ## Assessment Methodology
 
