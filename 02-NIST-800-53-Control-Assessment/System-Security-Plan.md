@@ -4,7 +4,7 @@
 
 **Organization:** Apex Financial Services  
 **System Identifier:** AFIS-001  
-**Document Version:** 0.1  
+**Document Version:** 0.3  
 **Document Status:** Draft  
 **Proposed Security Impact Level:** Moderate  
 **Framework:** NIST SP 800-53 Revision 5  
@@ -19,6 +19,7 @@
 |---|---|---|
 | 0.1 | Initial system identification and description | GRC Analyst |
 | 0.2 | Completed preliminary FIPS 199 categorization and revised proposed impact level to High | GRC Analyst |
+| 0.3 | Defined proposed system authorization boundary and security control responsibilities | GRC Analyst |
 
 ## 1. System Identification
 
@@ -101,6 +102,9 @@ The assumed technology components include:
 - Microsoft SharePoint for document collaboration.
 - Security logging and monitoring services.
 - Backup and recovery services.
+- Amazon VPC for cloud network connectivity and segmentation.
+- AWS KMS for encryption key management.
+- AWS Backup for backup and recovery management.
 
 The listed components represent an assumed architecture. No live cloud configurations have been examined or validated.
 
@@ -271,7 +275,179 @@ The proposed categorization does not represent an approved federal security cate
 
 ## 5. System Authorization Boundary
 
-Pending development.
+### 5.1 Authorization Boundary Overview
+
+The authorization boundary for the Apex Financial Information System (AFIS) defines the logical scope of the information system, including the applications, cloud resources, tenant configurations, data repositories, security services, and supporting components subject to security control assessment.
+
+The proposed boundary includes organizationally managed AWS resources and Microsoft 365 tenant resources supporting AFIS business operations.
+
+The boundary is established to support security control selection, assessment planning, evidence collection, risk management, and security responsibility allocation.
+
+AFIS has a proposed High security impact categorization based on the preliminary FIPS 199 assessment documented in Section 4.
+
+The authorization boundary remains provisional and is subject to system owner review, architecture validation, and formal approval.
+
+### 5.2 In-Scope System Components
+
+| Component ID | System Component | Business or Security Function | Responsible Role |
+|---|---|---|---|
+| CMP-001 | Amazon EC2 | Application hosting and processing | IT Infrastructure Manager |
+| CMP-002 | Amazon RDS | Financial database management | Database Administrator |
+| CMP-003 | Amazon S3 | Customer document and object storage | Cloud Security Engineer |
+| CMP-004 | AWS IAM | Cloud identity and access management | IT Security Manager |
+| CMP-005 | AWS CloudTrail | AWS activity and audit logging | Security Operations Manager |
+| CMP-006 | Amazon VPC | Cloud network segmentation and connectivity | Cloud Security Engineer |
+| CMP-007 | AWS KMS | Encryption key management | Cloud Security Engineer |
+| CMP-008 | AWS Backup | Backup and recovery management | Business Continuity Manager |
+| CMP-009 | Microsoft Entra ID | Organizational identity and authentication | IT Security Manager |
+| CMP-010 | Exchange Online | Organizational email communication | IT Infrastructure Manager |
+| CMP-011 | SharePoint Online | Business document collaboration | IT Infrastructure Manager |
+| CMP-012 | Security Monitoring Services | Security event monitoring and alerting | Security Operations Manager |
+
+The listed components represent the proposed logical system inventory. Detailed configurations, resource identifiers, dependencies, and ownership information will be documented in Section 7.
+
+### 5.3 External Systems and Supporting Services
+
+| External ID | External Component | Boundary Treatment |
+|---|---|---|
+| EXT-001 | Personal Employee Devices | External; access subject to organizational security policies |
+| EXT-002 | Corporate-Managed Endpoints | Separately managed supporting environment |
+| EXT-003 | Public Internet | External untrusted network |
+| EXT-004 | Third-Party Vendor Systems | External interconnected systems |
+| EXT-005 | AWS Physical Infrastructure | Provider-managed infrastructure supporting inherited controls |
+| EXT-006 | Microsoft Physical Infrastructure | Provider-managed infrastructure supporting inherited controls |
+| EXT-007 | Unrelated Corporate Applications | External systems subject to dependency review |
+
+Exclusion from the AFIS authorization boundary does not eliminate the need to assess associated security risks, inherited controls, dependencies, or external connection requirements.
+
+External systems processing AFIS information must be evaluated to determine whether the proposed boundary remains appropriate.
+
+### 5.4 Logical Authorization Boundary
+
+The proposed authorization boundary includes the following logical security domains:
+
+- AWS application hosting and processing environment.
+- AWS database and object storage environment.
+- AWS network and security configuration environment.
+- AWS identity and access management resources.
+- Microsoft Entra ID tenant resources supporting AFIS.
+- Microsoft 365 communication and collaboration resources supporting AFIS.
+- Security logging and monitoring resources.
+- Backup and recovery resources.
+
+Provider-managed physical infrastructure is not directly administered by Apex Financial Services. Applicable provider security controls will be evaluated through inherited control documentation and assurance evidence.
+
+The logical architecture and associated information flows will be documented in Section 6.
+
+### 5.5 Security Control Responsibility Allocation
+
+Security control responsibilities are allocated among Apex Financial Services, its cloud service providers, and designated common control providers.
+
+| Control Classification | Description | Example |
+|---|---|---|
+| System-Specific | Implemented specifically for AFIS | Application-specific access permissions |
+| Common | Centrally managed and available to multiple systems | Enterprise security awareness training |
+| Inherited | Received from another system or common control provider | Provider physical security safeguards |
+| Hybrid | Implemented partly through common controls and partly through system-specific controls | Enterprise identity services combined with application-specific permissions |
+
+Control responsibility allocations must be documented at the applicable control and control enhancement level.
+
+Inherited control implementation and effectiveness must not be assumed without appropriate supporting evidence.
+
+### 5.6 Cloud Shared Responsibility
+
+Apex Financial Services is responsible for managing applicable customer-controlled security requirements within its AWS and Microsoft 365 environments.
+
+Customer responsibilities may include:
+
+- Identity and access management.
+- Customer data protection.
+- Security configuration management.
+- Application security.
+- Applicable operating system patch management.
+- Logging and monitoring configurations.
+- Incident response coordination.
+- Backup and recovery configuration.
+- Compliance documentation and risk management.
+
+Cloud service providers are responsible for applicable provider-managed infrastructure and service-level security requirements.
+
+The specific allocation of responsibilities varies according to the cloud service, deployment model, and contractual requirements.
+
+Detailed shared responsibility allocations will be documented in Section 11.
+
+### 5.7 Boundary Protection Requirements
+
+The following safeguards are proposed to protect the AFIS authorization boundary:
+
+- Network segmentation and traffic filtering.
+- Restricted administrative access.
+- Multifactor authentication.
+- Least-privilege access permissions.
+- Encryption of sensitive information in transit and at rest.
+- Security logging and monitoring.
+- External connection approval and review.
+- Secure configuration management.
+- Vulnerability monitoring and remediation.
+- Periodic access and configuration reviews.
+
+These safeguards represent proposed security requirements. Their implementation and effectiveness have not yet been assessed.
+
+### 5.8 Boundary Validation Evidence
+
+| Evidence ID | Evidence Requirement | Responsible Role | Status |
+|---|---|---|---|
+| BND-001 | Approved authorization boundary diagram | System Owner | Not Collected |
+| BND-002 | AWS resource inventory | Cloud Security Engineer | Not Collected |
+| BND-003 | Microsoft 365 tenant resource inventory | IT Infrastructure Manager | Not Collected |
+| BND-004 | Network architecture and segmentation diagram | Cloud Security Engineer | Not Collected |
+| BND-005 | External system connection inventory | ISSO | Not Collected |
+| BND-006 | Information flow diagram | System Owner | Not Collected |
+| BND-007 | Cloud shared responsibility documentation | GRC Analyst | Not Collected |
+| BND-008 | Inherited control documentation and assurance evidence | ISSO | Not Collected |
+| BND-009 | Boundary review and approval record | System Owner | Pending |
+
+Evidence must be reviewed for relevance, accuracy, completeness, and applicability to the defined authorization boundary.
+
+### 5.9 Authorization Boundary Change Management
+
+The authorization boundary must be reviewed periodically and following significant system changes.
+
+Examples of changes requiring review include:
+
+- Introduction of new cloud services.
+- Deployment of new applications or databases.
+- Establishment of external system connections.
+- Changes to sensitive information processing.
+- Significant network architecture changes.
+- Changes to cloud service providers.
+- Changes to security control responsibilities.
+- Changes affecting the system security categorization.
+
+Proposed boundary changes must be documented, evaluated for security impact, and reviewed by appropriate stakeholders.
+
+Approved changes must be reflected in the SSP, system inventory, architecture diagrams, risk register, and applicable assessment documentation.
+
+### 5.10 Boundary Review and Approval
+
+| Role | Responsibility | Status |
+|---|---|---|
+| GRC Analyst | Document the proposed boundary | Draft Complete |
+| Cloud Security Engineer | Validate cloud resources and configurations | Pending |
+| IT Infrastructure Manager | Validate system components and dependencies | Pending |
+| ISSO | Review security scope and control responsibilities | Pending |
+| System Owner | Validate system scope and business requirements | Pending |
+| Authorizing Official or Designated Representative | Review boundary as part of the authorization process | Pending |
+
+### 5.11 Authorization Boundary Limitations
+
+The authorization boundary described in this section was developed for an educational cybersecurity GRC portfolio project.
+
+All system components, cloud resources, external connections, security configurations, and responsibility allocations are simulated.
+
+No production environment discovery, configuration inspection, evidence validation, or formal boundary approval has been performed.
+
+The proposed authorization boundary does not represent an approved federal authorization boundary or a FedRAMP-authorized cloud environment.
 
 ## 6. System Architecture and Data Flow
 
