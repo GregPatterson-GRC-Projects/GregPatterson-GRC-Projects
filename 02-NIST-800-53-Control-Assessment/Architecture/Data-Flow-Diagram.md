@@ -1,4 +1,3 @@
-
 # AFIS Data Flow Diagram
 
 ## 1. Document Identification
